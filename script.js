@@ -2,6 +2,7 @@ const objects = document.querySelectorAll('.object');
 const website = document.querySelector("#website");
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 objects.forEach((el, index) => {
     const randomDelay = Math.random() * 4000;
@@ -37,9 +38,9 @@ document.onkeydown = function (event) {
     glass.style.left = x -10 + "px";
     glass.style.top = y -10 + "px";
 
-    StaticRange.className="stage";
 
     // e. check: is the glass on the website object?
+    stage.className = "stage";
     if (x===website.offsetLeft && y===website.offsetTop) {
         website.classList.add("big");
     }
@@ -53,6 +54,7 @@ document.onkeydown = function (event) {
     for (const candy of candies) {
     if (x === candy.offsetLeft && y === candy.offsetTop) {
         candy.classList.add("big");
+        stage.classList.add("open-" + candy.id);
     } else {
         candy.classList.remove("big");
     }
