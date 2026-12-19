@@ -71,7 +71,13 @@ body {
     background-size: 40px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
 }
+
+.object.big {
+    background-size: 100px;
+}    
+
 
 #website {
     top: 40px;
